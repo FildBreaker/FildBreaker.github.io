@@ -6,6 +6,7 @@ import { setSidebar, setMain, setSidebarNavHandlers, openModal, closeModal } fro
 import { state } from '../state.js';
 import { dataManager } from '../dataManager.js';
 import { escapeHtml as esc } from '../rich-editor.js';
+import { aiToolsHtml } from '../ai-tools.js';
 
 // Время пар — дублирует справочник из schedule.js (там он не экспортируется)
 const PAIR_TIMES = { 1: ['09:00', '10:30'], 2: ['10:45', '12:15'], 3: ['12:30', '14:00'], 4: ['14:40', '16:10'], 5: ['16:20', '17:50'], 6: ['18:00', '19:30'] };
@@ -36,6 +37,7 @@ export async function renderHome() {
       <button class="nav-btn" data-nav="homework"><i class="fas fa-book-open"></i> Домашка</button>
     </div>
     <div class="sidebar-note"><i class="fas fa-database"></i><p>Данные синхронизируются через Firebase.</p></div>
+    ${aiToolsHtml()}
   `);
   setSidebarNavHandlers();
 
@@ -44,6 +46,7 @@ export async function renderHome() {
       <div class="strip-image strip-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring orb-ring--2"></span><i class="fas fa-compass"></i></div>
       <div class="strip-text"><h2>✨ Добро пожаловать!</h2><p>Единый портал группы Б‑31ЛЕС с актуальным расписанием, экзаменами, домашкой и прочей фигнёй.</p></div>
     </div>
+    <div class="focus-strip" id="focusStrip"></div>
     <div class="today-card">
       <h3><i class="fas fa-sun"></i> Сегодня, <span class="today-date" id="todayDateLabel"></span></h3>
       <div id="todaySchedule"></div>
@@ -133,6 +136,71 @@ export async function renderHome() {
     el.textContent = `${String(days).padStart(2,'0')}д ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
   }
 
+  // Дедлайны домашки: от просроченных за 30 дней до ближайших на 7 дней вперед
+  function collectHomeworkItems(todayStart) {
+    const items = [];
+    (state.data.homework?.subjects || []).forEach(subj => {
+      if (!subj) return;
+      (subj.tasks || []).forEach(t => {
+        if (!t || !t.deadline) return;
+        const d = new Date(t.deadline);
+        if (isNaN(d)) return;
+        const diffDays = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - todayStart) / 86400000);
+        if (diffDays < -30 || diffDays > 7) return;
+        const text = String(t.desc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        items.push({ diffDays, subject: subj.name || '', text });
+      });
+    });
+    items.sort((a, b) => a.diffDays - b.diffDays);
+    return items;
+  }
+
+  // Полоска «Фокус»: выводы из расписания, дедлайнов и экзаменов. Каждый чип ведет в свой раздел
+  function renderFocus(rows, items) {
+    const wrap = document.getElementById('focusStrip');
+    if (!wrap) return;
+    const chips = [];
+
+    if (rows.length) {
+      chips.push({ icon: 'fa-clock', text: `Пар сегодня: ${rows.length}`, tone: '', href: '#/schedule' });
+    } else {
+      chips.push({ icon: 'fa-mug-hot', text: 'Сегодня пар нет', tone: 'ok', href: '#/schedule' });
+    }
+    const cancelled = rows.filter(r => r.isCancelled).length;
+    if (cancelled) chips.push({ icon: 'fa-ban', text: `Отмен сегодня: ${cancelled}`, tone: 'warn', href: '#/schedule' });
+
+    const upcoming = items.filter(i => i.diffDays >= 0);
+    const overdue = items.filter(i => i.diffDays < 0).length;
+    if (overdue) chips.push({ icon: 'fa-triangle-exclamation', text: `Просрочено: ${overdue}`, tone: 'danger', href: '#/homework' });
+    if (upcoming.length) {
+      const soon = upcoming.some(i => i.diffDays <= 2);
+      chips.push({ icon: 'fa-fire', text: `Дедлайнов за неделю: ${upcoming.length}`, tone: soon ? 'warn' : '', href: '#/homework' });
+    } else if (!overdue) {
+      chips.push({ icon: 'fa-circle-check', text: 'Дедлайнов на неделе нет', tone: 'ok', href: '#/homework' });
+    }
+
+    if (examTarget && new Date(examTarget) > new Date()) {
+      const days = Math.ceil((new Date(examTarget) - new Date()) / 86400000);
+      const text = days <= 1 ? 'Экзамен скоро!' : `До экзамена: ${days} дн.`;
+      const tone = days <= 3 ? 'danger' : days <= 7 ? 'warn' : '';
+      chips.push({ icon: 'fa-graduation-cap', text, tone, href: '#/exam' });
+    }
+
+    wrap.innerHTML = chips.map(c => `
+      <a class="focus-chip ${c.tone}" href="${c.href}">
+        <i class="fas ${c.icon}"></i><span>${esc(c.text)}</span>
+      </a>`).join('');
+  }
+
+  function updateExamUrgency() {
+    const card = document.getElementById('examTimer')?.closest('.timer-card');
+    if (!card) return;
+    const left = examTarget ? new Date(examTarget) - Date.now() : Infinity;
+    card.classList.toggle('is-urgent', left > 0 && left < 3 * 86400000);
+    const sub = document.getElementById('examTimerSub');
+    if (sub && examTarget && left <= 0) sub.textContent = 'Дата прошла — установи новую';
+  }
+
   // Виджет «Сегодня»: сегодняшние пары (с учетом диапазона дат и отмен) + ближайшие дедлайны
   function renderTodayWidget() {
     const schedWrap = document.getElementById('todaySchedule');
@@ -180,21 +248,8 @@ export async function renderHome() {
       }).join('');
     }
 
+    const items = collectHomeworkItems(todayStart);
     if (dlWrap) {
-      const items = [];
-      (state.data.homework?.subjects || []).forEach(subj => {
-        if (!subj) return;
-        (subj.tasks || []).forEach(t => {
-          if (!t || !t.deadline) return;
-          const d = new Date(t.deadline);
-          if (isNaN(d)) return;
-          const diffDays = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - todayStart) / 86400000);
-          if (diffDays < -30 || diffDays > 7) return;
-          const text = String(t.desc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-          items.push({ diffDays, subject: subj.name || '', text });
-        });
-      });
-      items.sort((a, b) => a.diffDays - b.diffDays);
       const top = items.slice(0, 3);
       dlWrap.innerHTML = top.length
         ? `<div class="today-deadlines-title"><i class="fas fa-fire"></i> Дедлайны рядом</div>` + top.map(t => {
@@ -206,12 +261,15 @@ export async function renderHome() {
           }).join('')
         : '';
     }
+
+    renderFocus(rows, items);
   }
 
   let lastTodayMin = -1;
   function updateAll() {
     updateTimer(examTarget, 'examTimer');
     updateTimer(gradTarget, 'gradTimer');
+    updateExamUrgency();
     // Виджет пересобираем раз в минуту, а не каждый тик — DOM не дергаем зря
     const nowMin = new Date().getMinutes();
     if (lastTodayMin !== nowMin) { lastTodayMin = nowMin; renderTodayWidget(); }
