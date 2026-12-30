@@ -1,0 +1,10 @@
+{
+  // Конфигурация для Cloudflare Workers Static Assets.
+  // Проект подключён к GitHub (Workers Builds), деплой: npx wrangler deploy.
+  "name": "fildbreaker-github-io",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    // Весь сайт лежит в корне репозитория (как для GitHub Pages).
+    "directory": "./"
+  }
+}
