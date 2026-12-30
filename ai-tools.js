@@ -1,6 +1,6 @@
 // ai-tools.js — подборка бесплатных ИИ-сервисов для учёбы (ссылки на главной, в боковой панели)
 const AI_TOOLS = [
-  { name: 'Gamma', desc: 'Презентации и документы из текста', url: 'https://gamma.app', icon: 'fa-presentation-screen' },
+  { name: 'Gamma', desc: 'Презентации и документы из текста', url: 'https://gamma.app', icon: 'fa-chalkboard-user' },
   { name: 'NotebookLM', desc: 'Конспекты и вопросы по своим материалам', url: 'https://notebooklm.google.com', icon: 'fa-book-open-reader' },
   { name: 'Perplexity', desc: 'Поиск с источниками для рефератов', url: 'https://www.perplexity.ai', icon: 'fa-magnifying-glass' },
   { name: 'Photomath', desc: 'Пошаговые решения задач', url: 'https://photomath.com', icon: 'fa-square-root-variable' },

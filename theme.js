@@ -4,6 +4,7 @@ import { isEditor } from './auth.js';
 
 export const THEMES = {
   'noir': 'Noir (по умолчанию)',
+  'neo': 'Neo Vision (оранж)',
   'dark-gold':   '🌙 Тёмная золотая',
   'dark-blue':   '🌙 Тёмная синяя',
   'dark-green':  '🌙 Тёмная зеленая',
@@ -28,6 +29,7 @@ export const THEMES = {
 //   bg-red: "Red Forest trees 2" (Wikimedia, CC BY-SA) — выгоревший лес, синее небо
 const THEME_BG_LIST = {
   'noir': [],
+  'neo': [],
   'dark-gold': [
     'data/bg/bg-gold.jpg',
     'data/bg/bg-heide.jpg',
@@ -81,7 +83,8 @@ const THEME_BG_LIST = {
 };
 
 const THEME_BG_FALLBACK = {
-  'noir':'#06060b',
+  'noir':'#050505',
+  'neo':'#050505',
   'dark-gold':'linear-gradient(135deg,#1a1a2e,#2d1f0e,#3d2b1f)',
   'dark-blue':'linear-gradient(135deg,#0a1628,#1a2a4a,#1f3a6a)',
   'dark-green':'linear-gradient(135deg,#0a1f0a,#1a3a1a,#2a5a2a)',
@@ -96,6 +99,7 @@ const THEME_BG_FALLBACK = {
 
 const themePreviewColors = {
   'noir':'#b9a1ff',
+  'neo':'#ff4d1c',
   'dark-gold':'#ffb347','dark-blue':'#4a8cff','dark-green':'#4caf50',
   'dark-purple':'#ab47bc','dark-red':'#e74c3c',
   'light-gold':'#b8860b','light-blue':'#1a6b8a','light-green':'#1a7a3a',

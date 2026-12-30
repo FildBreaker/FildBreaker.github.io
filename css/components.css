@@ -135,6 +135,52 @@
 }
 .welcome-strip { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 .strip-image img { width: 160px; height: 120px; object-fit: cover; border-radius: var(--radius); }
+
+/* Анимированный орб главной (общий для всех тем; цвет — из --accent) */
+.strip-orb {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.strip-orb::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), transparent 68%);
+  filter: blur(6px);
+}
+.strip-orb .orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--accent) 78%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: orbSpin 9s linear infinite;
+}
+.strip-orb .orb-ring--2 {
+  inset: 16px;
+  opacity: 0.55;
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+.strip-orb i {
+  position: relative;
+  font-size: 2.4rem;
+  color: var(--accent);
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+  animation: orbPulse 4s ease-in-out infinite;
+}
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@keyframes orbPulse { 50% { transform: scale(1.08); } }
+@media (max-width: 650px) {
+  .strip-orb { width: 110px; height: 110px; }
+  .strip-orb i { font-size: 1.8rem; }
+}
 .strip-text h2 { background: linear-gradient(135deg, var(--accent), #f5d742); background-clip: text; -webkit-background-clip: text; color: transparent; }
 .strip-text p { color: var(--text-secondary); }
 

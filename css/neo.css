@@ -1,0 +1,448 @@
+/* ============================================================
+   Тема Neo Vision: чистый чёрный, белый гротеск, оранжевый акцент,
+   тонкие рамки, рубленые радиусы. Только для body.theme-neo.
+   ============================================================ */
+
+.theme-neo {
+  --primary-bg: #050505;
+  --header-bg: rgba(10, 10, 10, 0.82);
+  --sidebar-bg: #0a0a0a;
+  --card-bg: #0d0d0d;
+  --glass-bg: rgba(13, 13, 13, 0.86);
+  --glass-bg-hover: rgba(22, 22, 22, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --text-color: #f4f3ef;
+  --text-secondary: #a6a49d;
+  --text-muted: #6e6c66;
+  --link-color: #d6d4cd;
+  --link-hover: #ff6a3d;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --accent: #ff4d1c;
+  --accent-glow: rgba(255, 77, 28, 0.32);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-active: rgba(255, 77, 28, 0.13);
+  --table-header-bg: #101010;
+  --table-header-color: #f4f3ef;
+  --table-row-hover: rgba(255, 255, 255, 0.03);
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-border: rgba(255, 255, 255, 0.13);
+  --input-focus: var(--accent);
+  --btn-primary: #ff4d1c;
+  --btn-primary-hover: #ff6338;
+  --btn-secondary: transparent;
+  --btn-secondary-hover: rgba(255, 255, 255, 0.08);
+  --badge-bg: #ff4d1c;
+  --badge-color: #ffffff;
+  --radius: 10px;
+}
+
+body.theme-neo {
+  font-family: 'Inter', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #050505;
+}
+
+.theme-neo ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Фон: оранжевое свечение сверху + едва заметная сетка */
+body.theme-neo::before {
+  background:
+    radial-gradient(820px 520px at 88% -8%, rgba(255, 77, 28, 0.16), transparent 62%),
+    radial-gradient(760px 620px at -8% 4%, rgba(255, 77, 28, 0.07), transparent 58%),
+    #050505;
+  filter: none;
+  -webkit-filter: none;
+  transform: none;
+  animation: neoGlow 22s ease-in-out infinite alternate;
+}
+
+body.theme-neo::after {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 55% at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 55% at 50% 0%, #000 0%, transparent 75%);
+}
+
+.theme-neo #bgWaves {
+  display: none;
+}
+
+@keyframes neoGlow {
+  from { transform: translate3d(0, 0, 0) scale(1.02); }
+  to   { transform: translate3d(-1.5%, 1.5%, 0) scale(1.07); }
+}
+
+/* ---------- Шапка ---------- */
+.theme-neo .site-header {
+  background: var(--header-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.theme-neo .logo h1 {
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #fff;
+}
+
+.theme-neo .logo h1 i {
+  color: var(--accent);
+}
+
+.theme-neo .nav-links a {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 8px 13px;
+}
+
+.theme-neo .nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  transform: none;
+}
+
+.theme-neo .nav-links a.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 28, 0.65);
+}
+
+.theme-neo .nav-links a.active i {
+  color: var(--accent);
+}
+
+.theme-neo .nav-links a i {
+  font-size: 0.95rem;
+}
+
+.theme-neo #openSearchBtn {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-color);
+}
+
+.theme-neo #openSearchBtn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ---------- Панели и карточки ---------- */
+.theme-neo :is(.teachers-section, .schedule-section, .exams-hero, .hero-resources, .homework-header, .info-block, .welcome-strip, .section-header) {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.theme-neo :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card) {
+  background: linear-gradient(180deg, #101010 0%, #0b0b0b 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.theme-neo :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card):hover {
+  border-color: rgba(255, 77, 28, 0.5);
+  box-shadow: 0 18px 44px -22px var(--accent-glow);
+}
+
+/* ---------- Типографика ---------- */
+.theme-neo :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .welcome-strip h2, .homework-header h2, .teachers-section h2) {
+  font-family: 'Unbounded', 'Inter', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+
+.theme-neo .welcome-strip h2 {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #fff;
+  animation: none;
+}
+
+.theme-neo .sidebar h3 {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.theme-neo .site-footer {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Кнопки ---------- */
+.theme-neo .save-btn {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  box-shadow: none;
+}
+
+.theme-neo .save-btn:hover {
+  background: var(--btn-primary-hover);
+  box-shadow: 0 10px 28px -10px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.theme-neo .cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+}
+
+.theme-neo .cancel-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
+  background: rgba(255, 77, 28, 0.08);
+}
+
+.theme-neo .reset-btn {
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+}
+
+.theme-neo .nav-btn,
+.theme-neo .filter-btn,
+.theme-neo .section-btn {
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+}
+
+.theme-neo .nav-btn:hover,
+.theme-neo .filter-btn:hover,
+.theme-neo .section-btn:hover {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: none;
+  transform: none;
+}
+
+.theme-neo .filter-btn.active,
+.theme-neo .section-btn.active,
+.theme-neo .nav-btn.active {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Чипы «Фокус» ---------- */
+.theme-neo .focus-chip {
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.theme-neo .focus-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -10px var(--accent-glow);
+}
+
+/* ---------- Таймеры ---------- */
+.theme-neo .timer-card {
+  background: #0a0a0a;
+}
+
+.theme-neo .timer-display {
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.theme-neo .timer-card.is-urgent {
+  border-color: #ff3b30 !important;
+  box-shadow: 0 0 0 1px rgba(255, 59, 48, 0.6), 0 0 34px rgba(255, 59, 48, 0.22);
+  animation: neoUrgent 1.8s ease-in-out infinite;
+}
+
+@keyframes neoUrgent {
+  50% { box-shadow: 0 0 0 1px rgba(255, 59, 48, 0.8), 0 0 48px rgba(255, 59, 48, 0.4); }
+}
+
+/* ---------- Расписание: вкладки дней и карточки ---------- */
+.theme-neo .day-tabs {
+  background: #0a0a0a;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.theme-neo .day-tab {
+  border-radius: 7px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.theme-neo .day-tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+.theme-neo .day-tab.is-today::after {
+  background: var(--accent);
+}
+
+.theme-neo .day-tab.active.is-today::after {
+  background: #fff;
+}
+
+.theme-neo .day-card {
+  background: #0c0c0c;
+  border-radius: 10px;
+}
+
+.theme-neo .day-pair-head {
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+/* ---------- Таблицы ---------- */
+.theme-neo .schedule-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+}
+
+.theme-neo .table-wrapper {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+/* ---------- Модалки и поля ---------- */
+.theme-neo .modal-content {
+  background: #0c0c0c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.8);
+}
+
+.theme-neo .modal-content h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.theme-neo :is(input[type="text"], input[type="email"], input[type="password"], input[type="date"], select, textarea) {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--text-color);
+}
+
+.theme-neo :is(input, select, textarea):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ---------- Блок ИИ ---------- */
+.theme-neo .ai-tools {
+  background: #0a0a0a;
+  border-radius: 12px;
+}
+
+.theme-neo .ai-tool-icon {
+  border-radius: 8px;
+}
+
+.theme-neo .ai-tool:hover {
+  transform: translateX(2px);
+}
+
+/* ---------- Нижняя мобильная навигация: плоская панель ---------- */
+@media (max-width: 850px) {
+  /* backdrop-filter на шапке ломает fixed у нижней панели — отключаем */
+  .theme-neo .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .theme-neo .nav-links {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    background: rgba(6, 6, 6, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .theme-neo .nav-links a {
+    border-radius: 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .theme-neo .nav-links a i {
+    font-size: 1.25rem;
+  }
+
+  .theme-neo .nav-links .nav-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .theme-neo .nav-links a.active {
+    box-shadow: none;
+    background: var(--bg-active);
+  }
+
+  .theme-neo .app-grid {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-neo::before,
+  .theme-neo .timer-card.is-urgent {
+    animation: none !important;
+  }
+}
