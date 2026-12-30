@@ -11,8 +11,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: static-pages-deploy
+  cancel-in-progress: true
 
 jobs:
   deploy:
