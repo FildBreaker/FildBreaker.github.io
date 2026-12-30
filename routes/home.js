@@ -41,7 +41,7 @@ export async function renderHome() {
 
   setMain(`
     <div class="welcome-strip">
-      <div class="strip-image"><img src="data/forest.gif" alt="Лес" loading="lazy"></div>
+      <div class="strip-image strip-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring orb-ring--2"></span><i class="fas fa-compass"></i></div>
       <div class="strip-text"><h2>✨ Добро пожаловать!</h2><p>Единый портал группы Б‑31ЛЕС с актуальным расписанием, экзаменами, домашкой и прочей фигнёй.</p></div>
     </div>
     <div class="today-card">
