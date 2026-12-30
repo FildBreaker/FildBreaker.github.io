@@ -2,3 +2,6 @@
 .github/
 worker/
 .git/
+.wrangler/
+node_modules/
+*.log
