@@ -28,16 +28,16 @@
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=18">
-  <link rel="icon" href="data/icon.ico?v=18">
-  <script src="logo-fx.js?v=18"></script>
-  <script src="page-animations.js?v=18"></script>
-  <script src="card-tilt.js?v=18"></script>
-  <script src="drag-sort.js?v=18"></script>
-  <script type="module" src="firebase-config.js?v=18"></script>
-  <script type="module" src="dataManager.js?v=18"></script>
-  <script type="module" src="rich-editor.js?v=18"></script>
-  <script type="module" src="theme.js?v=18"></script>
+  <link rel="stylesheet" href="css/main.css?v=20">
+  <link rel="icon" href="data/icon.ico?v=20">
+  <script src="logo-fx.js?v=20"></script>
+  <script src="page-animations.js?v=20"></script>
+  <script src="card-tilt.js?v=20"></script>
+  <script src="drag-sort.js?v=20"></script>
+  <script type="module" src="firebase-config.js?v=20"></script>
+  <script type="module" src="dataManager.js?v=20"></script>
+  <script type="module" src="rich-editor.js?v=20"></script>
+  <script type="module" src="theme.js?v=20"></script>
 </head>
 <body>
 <div id="offlineBanner" class="offline-banner" style="display:none"><i class="fas fa-plug-circle-xmark"></i> Нет сети — показаны кэшированные данные</div>
@@ -47,17 +47,17 @@
     <div class="logo"><h1><i class="fas fa-compass"></i> Б-31ЛЕС</h1></div>
     <button id="openSearchBtn" class="nav-btn">
   <i class="fas fa-search" style="color: var(--accent);"></i>
-  <span style="font-size: 0.9rem; color: var(--text-secondary);">Поиск...</span>
-  <span style="font-size: 0.7rem; background: var(--bg-active); padding: 2px 6px; border-radius: 4px; color: var(--text-muted); border: 1px solid var(--border-color);">Ctrl K</span>
+  <span class="search-label" style="font-size: 0.9rem; color: var(--text-secondary);">Поиск...</span>
+  <span class="search-kbd" style="font-size: 0.7rem; background: var(--bg-active); padding: 2px 6px; border-radius: 4px; color: var(--text-muted); border: 1px solid var(--border-color);">Ctrl K</span>
 </button>
     <ul class="nav-links">
-      <li><a href="#/home" data-route="home"><i class="fas fa-home"></i> Главная</a></li>
-      <li><a href="#/schedule" data-route="schedule"><i class="fas fa-calendar-alt"></i> Расписание</a></li>
-      <li><a href="#/exam" data-route="exam"><i class="fas fa-graduation-cap"></i> Экзамены</a></li>
-      <li><a href="#/resources" data-route="resources"><i class="fas fa-folder-open"></i> Ресурсы</a></li>
-      <li><a href="#/homework" data-route="homework"><i class="fas fa-tasks"></i> Домашка</a></li>
-      <li><a href="#/extracurricular" data-route="extracurricular"><i class="fas fa-calendar-plus"></i> Внеурочка</a></li>
-      <li><a href="#/teacher" data-route="teacher"><i class="fas fa-chalkboard-teacher"></i> Преподаватели</a></li>
+      <li><a href="#/home" data-route="home" title="Главная"><i class="fas fa-home"></i><span class="nav-label">Главная</span></a></li>
+      <li><a href="#/schedule" data-route="schedule" title="Расписание"><i class="fas fa-calendar-alt"></i><span class="nav-label">Расписание</span></a></li>
+      <li><a href="#/exam" data-route="exam" title="Экзамены"><i class="fas fa-graduation-cap"></i><span class="nav-label">Экзамены</span></a></li>
+      <li><a href="#/resources" data-route="resources" title="Ресурсы"><i class="fas fa-folder-open"></i><span class="nav-label">Ресурсы</span></a></li>
+      <li><a href="#/homework" data-route="homework" title="Домашка"><i class="fas fa-tasks"></i><span class="nav-label">Домашка</span></a></li>
+      <li><a href="#/extracurricular" data-route="extracurricular" title="Внеурочка"><i class="fas fa-calendar-plus"></i><span class="nav-label">Внеурочка</span></a></li>
+      <li><a href="#/teacher" data-route="teacher" title="Преподаватели"><i class="fas fa-chalkboard-teacher"></i><span class="nav-label">Преподаватели</span></a></li>
     </ul>
   </header>
 
@@ -301,8 +301,8 @@
   </div>
 </div>
 
-<script type="module" src="app-settings.js?v=18"></script>
-<script type="module" src="app.js?v=18"></script>
+<script type="module" src="app-settings.js?v=20"></script>
+<script type="module" src="app.js?v=20"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
