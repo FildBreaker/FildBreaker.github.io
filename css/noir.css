@@ -186,6 +186,113 @@ body.theme-noir #bgWaves {
   to { background-position: 200% center; }
 }
 
+/* Героический элемент главной: вращающиеся кольца + компас в цвете раздела */
+.theme-noir .strip-orb {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.theme-noir .strip-orb::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), transparent 68%);
+  filter: blur(6px);
+}
+
+.theme-noir .orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--accent) 78%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: noirSpin 9s linear infinite;
+}
+
+.theme-noir .orb-ring--2 {
+  inset: 16px;
+  opacity: 0.55;
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.theme-noir .strip-orb i {
+  position: relative;
+  font-size: 2.4rem;
+  color: var(--accent);
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+  animation: noirPulse 4s ease-in-out infinite;
+}
+
+@keyframes noirSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes noirPulse {
+  50% { transform: scale(1.08); }
+}
+
+@media (max-width: 650px) {
+  .theme-noir .strip-orb {
+    width: 110px;
+    height: 110px;
+  }
+  .theme-noir .strip-orb i {
+    font-size: 1.8rem;
+  }
+}
+
+/* Кнопки: без прыжков, мягкое свечение в цвете раздела */
+.theme-noir button:not(:disabled):hover,
+.theme-noir .nav-btn:hover,
+.theme-noir .filter-btn:hover,
+.theme-noir .section-btn:hover,
+.theme-noir .save-btn:hover,
+.theme-noir .cancel-btn:hover {
+  transform: none;
+}
+
+.theme-noir button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.theme-noir button:hover > i,
+.theme-noir a:hover > i,
+.theme-noir .nav-btn:hover > i {
+  animation: none;
+}
+
+.theme-noir .nav-btn,
+.theme-noir .filter-btn,
+.theme-noir .section-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.theme-noir .nav-btn:hover,
+.theme-noir .filter-btn:hover,
+.theme-noir .section-btn:hover {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: var(--text-color);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.theme-noir .filter-btn.active,
+.theme-noir .section-btn.active {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Кнопки: белая капсула как в референсе */
 .theme-noir .save-btn {
   background: var(--btn-primary);
