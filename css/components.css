@@ -581,6 +581,11 @@ body.is-editor #authBtn { border-color: var(--accent); color: var(--accent); }
   .sidebar-note {
     display: none;
   }
+
+  .sidebar h3:has(+ .nav-buttons [data-nav]),
+  .sidebar .nav-buttons:has([data-nav]) {
+    display: none;
+  }
 }
 
 @media (max-width: 650px) {
@@ -946,6 +951,114 @@ body.is-editor #authBtn { border-color: var(--accent); color: var(--accent); }
    ============================================================ */
 .schedule-cell.is-expired .cell-content { opacity: 0.4; }
 .schedule-cell.is-future .cell-content { opacity: 0.55; }
+
+.schedule-day-view { display: none; }
+
+@media (max-width: 850px) {
+  .schedule-section { padding: 18px 14px; }
+  .schedule-section .table-wrapper { display: none; }
+  .schedule-day-view { display: block; }
+
+  .day-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 14px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+  }
+
+  .day-tab {
+    position: relative;
+    padding: 10px 0;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .day-tab.active {
+    background: var(--bg-active);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .day-tab.is-today::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .day-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .day-card {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+  }
+
+  .day-card.is-empty {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .day-pair-head {
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .day-card .cell-content .subject {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .day-card .cell-content .edit-icon {
+    opacity: 1;
+  }
+
+  .day-empty-text {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .day-break {
+    padding: 2px 0;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .day-empty {
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-color);
+    border-radius: 18px;
+  }
+
+  .day-empty i {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+}
 
 /* ============================================================
    КНОПКА ЭКСПОРТА В КАЛЕНДАРЬ (видна всем, в отличие от .reset-btn)
