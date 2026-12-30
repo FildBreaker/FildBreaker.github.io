@@ -1,0 +1,507 @@
+/* ============================================================
+   Тема Steampunk: тёмное дерево/кожа, латунь и медь,
+   викторианский сериф, заклёпки и шестерёнки.
+   Лёгкие «замашки» стимпанка, без полного костюма.
+   ============================================================ */
+
+.theme-steampunk {
+  --primary-bg: #14100a;
+  --header-bg: rgba(28, 20, 11, 0.9);
+  --sidebar-bg: #1c140b;
+  --card-bg: #21180e;
+  --glass-bg: linear-gradient(165deg, rgba(43, 31, 17, 0.92), rgba(24, 17, 9, 0.94));
+  --glass-bg-hover: linear-gradient(165deg, rgba(54, 39, 21, 0.95), rgba(30, 22, 12, 0.96));
+  --glass-border: rgba(201, 162, 74, 0.32);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(240, 214, 150, 0.12);
+  --text-color: #efe2c2;
+  --text-secondary: #c3b18a;
+  --text-muted: #8d7c5c;
+  --link-color: #d8c391;
+  --link-hover: #f0d488;
+  --border-color: rgba(201, 162, 74, 0.28);
+  --shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+  --accent: #c9a24a;
+  --accent-2: #b87333;
+  --accent-glow: rgba(201, 162, 74, 0.35);
+  --bg-hover: rgba(201, 162, 74, 0.08);
+  --bg-active: rgba(201, 162, 74, 0.16);
+  --table-header-bg: #2a1e10;
+  --table-header-color: #e8cf94;
+  --table-row-hover: rgba(201, 162, 74, 0.07);
+  --input-bg: rgba(10, 7, 3, 0.55);
+  --input-border: rgba(201, 162, 74, 0.35);
+  --input-focus: #e0b95e;
+  --btn-primary: linear-gradient(180deg, #e6c477 0%, #c9a24a 45%, #a37e2e 100%);
+  --btn-primary-hover: linear-gradient(180deg, #f2d68e 0%, #d6af57 45%, #b38b37 100%);
+  --btn-secondary: rgba(201, 162, 74, 0.08);
+  --btn-secondary-hover: rgba(201, 162, 74, 0.18);
+  --badge-bg: #c9a24a;
+  --badge-color: #241804;
+  --radius: 12px;
+  --font-display: 'Playfair Display', 'PT Serif', Georgia, serif;
+}
+
+body.theme-steampunk {
+  font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+  background: #14100a;
+}
+
+.theme-steampunk ::selection {
+  background: var(--accent);
+  color: #1c1305;
+}
+
+/* ---------- Фон: кожа, латунное свечение, виньетка ---------- */
+body.theme-steampunk::before {
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(201, 162, 74, 0.14), transparent 60%),
+    radial-gradient(700px 600px at -10% 110%, rgba(184, 115, 51, 0.12), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 235, 190, 0.014) 0 2px, transparent 2px 7px),
+    #14100a;
+  filter: none;
+  -webkit-filter: none;
+  transform: none;
+  animation: steamFlicker 14s ease-in-out infinite alternate;
+}
+
+body.theme-steampunk::after {
+  background: radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.theme-steampunk #bgWaves {
+  display: none;
+}
+
+@keyframes steamFlicker {
+  0%   { opacity: 0.92; }
+  45%  { opacity: 1; }
+  100% { opacity: 0.95; }
+}
+
+/* ---------- Латунный градиентный текст ---------- */
+.theme-steampunk .logo h1,
+.theme-steampunk :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .welcome-strip h2, .homework-header h2, .teachers-section h2) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  background: linear-gradient(180deg, #f6e2ac 0%, #d8b563 48%, #9c782c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 18px rgba(201, 162, 74, 0.18);
+}
+
+.theme-steampunk :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .welcome-strip h2, .homework-header h2, .teachers-section h2) i {
+  background: none;
+  -webkit-text-fill-color: #d8b563;
+  color: #d8b563;
+  text-shadow: 0 0 14px rgba(201, 162, 74, 0.45);
+}
+
+/* ---------- Шапка ---------- */
+.theme-steampunk .site-header {
+  background: linear-gradient(180deg, rgba(40, 29, 15, 0.94), rgba(24, 17, 9, 0.94));
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+.theme-steampunk .logo h1 {
+  font-size: 1.35rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.theme-steampunk .logo h1 i {
+  -webkit-text-fill-color: #241804;
+  color: #241804;
+  background: linear-gradient(180deg, #f0d488, #b8892f);
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #6e541c;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.7), 0 4px 14px -4px rgba(201, 162, 74, 0.7);
+  font-size: 1.05rem;
+}
+
+.theme-steampunk .nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-radius: 8px;
+}
+
+.theme-steampunk .nav-links a:hover {
+  color: #f0d488;
+  background: rgba(201, 162, 74, 0.1);
+  transform: none;
+}
+
+.theme-steampunk .nav-links a.active {
+  color: #f4dd9c;
+  background: linear-gradient(180deg, rgba(201, 162, 74, 0.22), rgba(201, 162, 74, 0.1));
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 74, 0.55), inset 0 -2px 0 #c9a24a;
+}
+
+.theme-steampunk #openSearchBtn {
+  border-radius: 10px;
+  background: rgba(10, 7, 3, 0.5);
+  border: 1px solid var(--input-border);
+}
+
+.theme-steampunk #openSearchBtn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.18);
+}
+
+/* ---------- Панели с заклёпками ---------- */
+.theme-steampunk :is(.teachers-section, .schedule-section, .exams-hero, .hero-resources, .homework-header, .info-block, .welcome-strip, .section-header) {
+  background-image:
+    radial-gradient(circle 3.2px at 15px 15px, #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at calc(100% - 15px) 15px, #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at 15px calc(100% - 15px), #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at calc(100% - 15px) calc(100% - 15px), #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    var(--glass-bg);
+  background-repeat: no-repeat;
+  background-color: #21180e;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* ---------- Карточки: кожа + латунная кромка ---------- */
+.theme-steampunk :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card) {
+  background: linear-gradient(168deg, #2b1f11 0%, #1c140a 100%);
+  border: 1px solid rgba(201, 162, 74, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(240, 214, 150, 0.1);
+}
+
+.theme-steampunk :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card):hover {
+  border-color: rgba(224, 185, 94, 0.65);
+  box-shadow: 0 22px 48px -22px rgba(201, 162, 74, 0.4), inset 0 1px 0 rgba(240, 214, 150, 0.18);
+}
+
+/* ---------- Кнопки: латунь с фаской ---------- */
+.theme-steampunk .save-btn {
+  background: var(--btn-primary);
+  color: #241804;
+  border: 1px solid #6e541c;
+  border-radius: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  padding: 12px 24px;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.6), 0 8px 22px -10px rgba(201, 162, 74, 0.7);
+}
+
+.theme-steampunk .save-btn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.theme-steampunk .save-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 6px rgba(60, 40, 5, 0.55);
+}
+
+.theme-steampunk .cancel-btn {
+  background: rgba(201, 162, 74, 0.07);
+  border: 1px solid var(--input-border);
+  color: var(--text-secondary);
+  border-radius: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  padding: 12px 24px;
+}
+
+.theme-steampunk .cancel-btn:hover {
+  border-color: var(--accent);
+  color: #f0d488;
+  background: rgba(201, 162, 74, 0.14);
+}
+
+.theme-steampunk .reset-btn {
+  border-radius: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.theme-steampunk .nav-btn,
+.theme-steampunk .filter-btn,
+.theme-steampunk .section-btn {
+  border-radius: 9px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(10, 7, 3, 0.4);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.theme-steampunk .nav-btn:hover,
+.theme-steampunk .filter-btn:hover,
+.theme-steampunk .section-btn:hover {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: #f0d488;
+  box-shadow: none;
+  transform: none;
+}
+
+.theme-steampunk .filter-btn.active,
+.theme-steampunk .section-btn.active,
+.theme-steampunk .nav-btn.active {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: #f0d488;
+}
+
+/* ---------- Чипы фокуса ---------- */
+.theme-steampunk .focus-chip {
+  border-radius: 999px;
+  background: rgba(10, 7, 3, 0.45);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.theme-steampunk .focus-chip:hover {
+  border-color: var(--accent);
+  color: #f0d488;
+  box-shadow: 0 6px 20px -10px var(--accent-glow);
+}
+
+/* ---------- Таймеры: циферблат ---------- */
+.theme-steampunk .timer-card {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 162, 74, 0.1), transparent 70%),
+    #1a1208;
+}
+
+.theme-steampunk .timer-display {
+  font-family: var(--font-display);
+  color: #f0d488;
+  text-shadow: 0 0 22px rgba(201, 162, 74, 0.35);
+  letter-spacing: 0.03em;
+}
+
+.theme-steampunk .timer-card.is-urgent {
+  border-color: #c0562f !important;
+  box-shadow: 0 0 0 1px rgba(192, 86, 47, 0.6), 0 0 34px rgba(192, 86, 47, 0.3);
+}
+
+/* ---------- Вкладки дней ---------- */
+.theme-steampunk .day-tabs {
+  background: rgba(10, 7, 3, 0.55);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.theme-steampunk .day-tab {
+  border-radius: 8px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.theme-steampunk .day-tab.active {
+  background: linear-gradient(180deg, #e6c477, #b8892f);
+  color: #241804;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.6), 0 4px 14px -6px rgba(201, 162, 74, 0.8);
+}
+
+.theme-steampunk .day-tab.is-today::after {
+  background: var(--accent);
+}
+
+.theme-steampunk .day-tab.active.is-today::after {
+  background: #241804;
+}
+
+.theme-steampunk .day-card {
+  background: linear-gradient(168deg, #261b0e, #181006);
+  border: 1px solid rgba(201, 162, 74, 0.22);
+  border-radius: 12px;
+}
+
+.theme-steampunk .day-pair-head {
+  color: #d8b563;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+/* ---------- Таблицы ---------- */
+.theme-steampunk .schedule-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  color: #e8cf94;
+}
+
+.theme-steampunk .table-wrapper {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+/* ---------- Поля и модалки ---------- */
+.theme-steampunk .modal-content {
+  background: linear-gradient(170deg, #2a1e10, #171006);
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(240, 214, 150, 0.14);
+}
+
+.theme-steampunk .modal-content h3 {
+  font-family: var(--font-display);
+  color: #f0d488;
+}
+
+.theme-steampunk :is(input[type="text"], input[type="email"], input[type="password"], input[type="date"], select, textarea) {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  color: var(--text-color);
+}
+
+.theme-steampunk :is(input, select, textarea):focus {
+  border-color: #e0b95e;
+  box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.2);
+}
+
+/* ---------- Иконки: латунные шестерёнки ---------- */
+.theme-steampunk :is(.exam-icon, .resource-card .card-icon, .ai-tool-icon) {
+  border-radius: 10px;
+  background: radial-gradient(circle at 35% 30%, rgba(230, 196, 119, 0.22), rgba(10, 7, 3, 0.5));
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  color: #e0b95e;
+}
+
+.theme-steampunk .detail-row i,
+.theme-steampunk .today-pair i,
+.theme-steampunk .resources-title i {
+  color: #d8b563;
+}
+
+/* Орб главной: компас → вращающаяся шестерня */
+.theme-steampunk .strip-orb i {
+  background: none;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  color: #e0b95e;
+  font-size: 2.6rem;
+  text-shadow: 0 0 26px rgba(201, 162, 74, 0.6);
+  animation: orbSpin 16s linear infinite;
+}
+
+.theme-steampunk .strip-orb i::before {
+  content: "\f013"; /* fa-gear */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+}
+
+/* Большая водяная шестерня на приветственной карточке */
+.theme-steampunk .welcome-strip {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-steampunk .welcome-strip::after {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: -26px;
+  bottom: -64px;
+  font-size: 15rem;
+  line-height: 1;
+  color: rgba(201, 162, 74, 0.07);
+  pointer-events: none;
+  animation: orbSpin 46s linear infinite;
+}
+
+.theme-steampunk .welcome-strip > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Блок ИИ ---------- */
+.theme-steampunk .ai-tools {
+  background: rgba(10, 7, 3, 0.4);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.theme-steampunk .ai-tool:hover {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+/* ---------- Сайдбар-заголовки ---------- */
+.theme-steampunk .sidebar h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b39a63;
+}
+
+.theme-steampunk .site-footer {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Мобильная нижняя панель: кожа + латунная кромка ---------- */
+@media (max-width: 850px) {
+  .theme-steampunk .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .theme-steampunk .nav-links {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top: 1px solid rgba(201, 162, 74, 0.4);
+    background: linear-gradient(180deg, rgba(34, 24, 12, 0.98), rgba(16, 11, 5, 0.99));
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .theme-steampunk .nav-links a {
+    border-radius: 8px;
+  }
+
+  .theme-steampunk .app-grid {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-steampunk::before,
+  .theme-steampunk .strip-orb i,
+  .theme-steampunk .welcome-strip::after {
+    animation: none !important;
+  }
+}
