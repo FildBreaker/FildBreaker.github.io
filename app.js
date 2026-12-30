@@ -49,6 +49,7 @@ async function navigate() {
   }
   
   state.currentRoute = route;
+  document.body.dataset.route = route;
 
   document.querySelectorAll('.nav-links a').forEach(a => {
     a.classList.toggle('active', a.dataset.route === route);

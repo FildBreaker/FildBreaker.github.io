@@ -1,0 +1,266 @@
+/* ============================================================
+   Тема Noir: тёмный минимализм, капсы, лавандовый акцент.
+   Применяется только к body.theme-noir, остальные темы не затрагиваются.
+   ============================================================ */
+
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b9a1ff;
+}
+
+@property --accent-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(185, 161, 255, 0.35);
+}
+
+.theme-noir {
+  --bg-overlay: rgba(0, 0, 0, 0.35);
+  --primary-bg: #06060b;
+  --header-bg: rgba(12, 10, 20, 0.72);
+  --sidebar-bg: rgba(12, 10, 20, 0.5);
+  --card-bg: #100e18;
+  --glass-bg: rgba(16, 14, 26, 0.78);
+  --glass-bg-hover: rgba(22, 19, 34, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 60px rgba(0, 0, 0, 0.45);
+  --text-color: #f1eeff;
+  --text-secondary: #b9b3cc;
+  --text-muted: #7d7892;
+  --link-color: #c9c2e4;
+  --link-hover: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-active: color-mix(in srgb, var(--accent) 14%, transparent);
+  --table-header-bg: #14121f;
+  --table-header-color: #d8d0f5;
+  --table-row-hover: rgba(255, 255, 255, 0.03);
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-focus: var(--accent);
+  --btn-primary: #f3f0ff;
+  --btn-primary-hover: #ffffff;
+  --btn-secondary: rgba(255, 255, 255, 0.08);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.14);
+  --badge-bg: var(--accent);
+  --badge-color: #0b0a12;
+  --radius: 22px;
+  --accent: #b9a1ff;
+  --accent-glow: rgba(185, 161, 255, 0.35);
+  transition: --accent 0.9s ease, --accent-glow 0.9s ease;
+}
+
+/* Адаптивный акцент: каждый раздел получает свой цвет */
+.theme-noir[data-route="home"]            { --accent: #b9a1ff; --accent-glow: rgba(185, 161, 255, 0.35); }
+.theme-noir[data-route="schedule"]        { --accent: #8fb8ff; --accent-glow: rgba(143, 184, 255, 0.35); }
+.theme-noir[data-route="exam"]            { --accent: #ff8fc7; --accent-glow: rgba(255, 143, 199, 0.35); }
+.theme-noir[data-route="resources"]       { --accent: #7ee6d0; --accent-glow: rgba(126, 230, 208, 0.32); }
+.theme-noir[data-route="homework"]        { --accent: #ffc27a; --accent-glow: rgba(255, 194, 122, 0.32); }
+.theme-noir[data-route="extracurricular"] { --accent: #b4f07a; --accent-glow: rgba(180, 240, 122, 0.3); }
+.theme-noir[data-route="teacher"]         { --accent: #ff9f7a; --accent-glow: rgba(255, 159, 122, 0.32); }
+
+/* Фон: медленно дрейфующее свечение акцентом */
+body.theme-noir {
+  background: var(--primary-bg);
+}
+
+body.theme-noir::before {
+  background:
+    radial-gradient(900px 620px at 12% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(820px 680px at 92% 86%, rgba(70, 48, 160, 0.32), transparent 60%),
+    radial-gradient(600px 500px at 50% 50%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%),
+    var(--primary-bg);
+  filter: none;
+  -webkit-filter: none;
+  transform: none;
+  animation: noirDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+body.theme-noir::after {
+  background: radial-gradient(ellipse at 50% 0%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+body.theme-noir #bgWaves {
+  opacity: 0.12;
+}
+
+@keyframes noirDrift {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1.04); }
+  50%  { transform: translate3d(1.5%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(2%, -1.5%, 0) scale(1.05); }
+}
+
+/* Шапка: плавающая стеклянная панель */
+.theme-noir .site-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+@media (max-width: 850px) {
+  .theme-noir .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .theme-noir .nav-links {
+    background: rgba(10, 9, 16, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.theme-noir .logo h1 {
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #f1eeff 0%, var(--accent) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.theme-noir .nav-links a {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.theme-noir .nav-links a.active {
+  color: var(--accent);
+  background: var(--bg-active);
+}
+
+.theme-noir #openSearchBtn {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Панели и карточки */
+.theme-noir :is(.teachers-section, .schedule-section, .exams-hero, .hero-resources, .homework-header, .info-block, .welcome-strip, .section-header) {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  box-shadow: var(--glass-shadow);
+}
+
+.theme-noir :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card) {
+  background: linear-gradient(160deg, rgba(24, 20, 38, 0.92), rgba(10, 9, 16, 0.94));
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.theme-noir :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card):hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 22px 50px -22px var(--accent-glow);
+}
+
+.theme-noir .section-header h2,
+.theme-noir .welcome-strip h2,
+.theme-noir .exams-hero h2,
+.theme-noir .hero-resources h2,
+.theme-noir .schedule-header h2 {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.theme-noir .welcome-strip h2 {
+  background: linear-gradient(90deg, #f1eeff 0%, var(--accent) 50%, #f1eeff 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: noirShine 7s linear infinite;
+}
+
+@keyframes noirShine {
+  to { background-position: 200% center; }
+}
+
+/* Кнопки: белая капсула как в референсе */
+.theme-noir .save-btn {
+  background: var(--btn-primary);
+  color: #0b0a12;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.theme-noir .save-btn:hover {
+  background: var(--btn-primary-hover);
+  box-shadow: 0 0 0 6px var(--accent-glow);
+}
+
+.theme-noir .cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+}
+
+.theme-noir .cancel-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-color);
+}
+
+.theme-noir .nav-btn,
+.theme-noir .filter-btn,
+.theme-noir .section-btn {
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-noir .sidebar h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.theme-noir .site-footer {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Появление карточек при смене раздела */
+.theme-noir .main-content.route-enter :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card) {
+  animation: noirRise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes noirRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-noir::before,
+  .theme-noir .welcome-strip h2,
+  .theme-noir .main-content.route-enter :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card) {
+    animation: none !important;
+  }
+  .theme-noir {
+    transition: none;
+  }
+}
