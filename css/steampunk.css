@@ -68,8 +68,49 @@ body.theme-steampunk::after {
   background: radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(0, 0, 0, 0.62) 100%);
 }
 
+/* Пар: переделываем волновой слой в медленные клубы */
 .theme-steampunk #bgWaves {
-  display: none;
+  display: block;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.theme-steampunk #bgWaves::before,
+.theme-steampunk #bgWaves::after {
+  left: 0;
+  top: auto;
+  bottom: -10%;
+  width: 100%;
+  height: 90%;
+  background:
+    radial-gradient(150px 70px at 18% 100%, rgba(236, 222, 184, 0.06), transparent 72%),
+    radial-gradient(210px 95px at 68% 100%, rgba(236, 222, 184, 0.05), transparent 72%),
+    radial-gradient(170px 80px at 44% 100%, rgba(236, 222, 184, 0.055), transparent 72%),
+    radial-gradient(130px 60px at 88% 100%, rgba(236, 222, 184, 0.04), transparent 72%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: blur(7px);
+  opacity: 0.8;
+  animation: steamRise 30s linear infinite;
+}
+
+.theme-steampunk #bgWaves::after {
+  height: 75%;
+  opacity: 0.6;
+  animation-duration: 44s;
+  animation-delay: -14s;
+  background:
+    radial-gradient(190px 85px at 30% 100%, rgba(236, 222, 184, 0.05), transparent 72%),
+    radial-gradient(150px 70px at 80% 100%, rgba(236, 222, 184, 0.045), transparent 72%),
+    radial-gradient(220px 95px at 55% 100%, rgba(236, 222, 184, 0.04), transparent 72%);
+}
+
+@keyframes steamRise {
+  0%   { transform: translateY(26%) scaleX(1); opacity: 0; }
+  18%  { opacity: 0.85; }
+  55%  { opacity: 0.5; }
+  100% { transform: translateY(-46%) scaleX(1.12); opacity: 0; }
 }
 
 @keyframes steamFlicker {
@@ -498,10 +539,915 @@ body.theme-steampunk::after {
   }
 }
 
+/* ---------- Латунные уголки на карточках ---------- */
+.theme-steampunk :is(.teacher-card, .exam-card, .resource-card, .task-card, .poll-card, .event-card, .test-card, .timer-card, .day-card) {
+  background-image:
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(rgba(224, 185, 94, 0.75), rgba(224, 185, 94, 0.75)),
+    linear-gradient(168deg, #2b1f11 0%, #1c140a 100%);
+  background-repeat: no-repeat;
+  background-size:
+    15px 2px, 2px 15px,
+    15px 2px, 2px 15px,
+    15px 2px, 2px 15px,
+    15px 2px, 2px 15px,
+    100% 100%;
+  background-position:
+    left 12px top 12px, left 12px top 12px,
+    right 12px top 12px, right 12px top 12px,
+    left 12px bottom 12px, left 12px bottom 12px,
+    right 12px bottom 12px, right 12px bottom 12px,
+    0 0;
+  background-color: #1c140a;
+}
+
+/* ---------- Стрелка на чипах-фокуса ---------- */
+.theme-steampunk .focus-chip::after {
+  content: "\f061"; /* fa-arrow-right */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.68rem;
+  color: var(--accent);
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transform: translateX(-5px);
+  transition: opacity 0.25s ease, width 0.25s ease, transform 0.25s ease;
+}
+
+.theme-steampunk .focus-chip:hover::after {
+  opacity: 1;
+  width: 12px;
+  transform: translateX(0);
+}
+
+/* ---------- Разделитель «Перерыв» с латунными линиями ---------- */
+.theme-steampunk .day-break {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b39a63;
+}
+
+.theme-steampunk .day-break::before,
+.theme-steampunk .day-break::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 74, 0.55), transparent);
+}
+
+/* ---------- Латунный орнамент под заголовками карточек ---------- */
+.theme-steampunk .resources-title,
+.theme-steampunk .today-deadlines-title {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.theme-steampunk::before,
   .theme-steampunk .strip-orb i,
-  .theme-steampunk .welcome-strip::after {
+  .theme-steampunk .welcome-strip::after,
+  .theme-steampunk #bgWaves::before,
+  .theme-steampunk #bgWaves::after {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   ДЕТАЛИЗАЦИЯ «ЛАТУННЫЙ МЕХАНИЗМ»
+   Второй проход: заклёпки и строчка шапки, клеймо под лого,
+   медальоны заголовков, пар из орба, латунные таблички,
+   таймеры-манометры, печать футера, жетоны, гравировка.
+   ============================================================ */
+
+:root[data-theme="steampunk"] { color-scheme: dark; }
+
+/* Тонкая перекрёстная кожаная сетка поверх базового фона */
+body.theme-steampunk::before {
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(201, 162, 74, 0.16), transparent 60%),
+    radial-gradient(700px 600px at -10% 110%, rgba(184, 115, 51, 0.14), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(255, 235, 190, 0.016) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(24deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 5px),
+    #14100a;
+}
+
+/* ---------- Латунные скроллбары ---------- */
+html[data-theme="steampunk"]::-webkit-scrollbar { width: 12px; height: 12px; }
+html[data-theme="steampunk"]::-webkit-scrollbar-track { background: #100b05; }
+html[data-theme="steampunk"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e6c477, #9c782c);
+  border: 3px solid #100b05;
+  border-radius: 10px;
+  background-clip: padding-box;
+}
+html[data-theme="steampunk"]::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f2d68d, #b38b37);
+}
+html[data-theme="steampunk"] { scrollbar-color: #9c782c #100b05; }
+
+.theme-steampunk :is(.table-wrapper, textarea, .rich-content, .icon-picker, .date-picker-popover, .modal-content, .search-results)::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d8b563, #8a6824);
+}
+
+/* Клавиатурный фокус — латунное кольцо */
+.theme-steampunk :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #e6c477;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Шапка: заклёпочный ряд и внутренняя фаска ---------- */
+.theme-steampunk .site-header {
+  position: relative;
+  background-image:
+    radial-gradient(circle 2.4px at 12px 9px, #f6e2ac 0 1px, #7a5e22 1.7px, rgba(0, 0, 0, 0.55) 2.4px, transparent 3px),
+    linear-gradient(180deg, rgba(46, 33, 17, 0.96), rgba(24, 17, 9, 0.96));
+  background-repeat: repeat-x, no-repeat;
+  background-size: 24px 18px, 100% 100%;
+  background-position: 0 0, 0 0;
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 0 0 1px rgba(240, 214, 150, 0.07),
+    inset 0 1px 0 rgba(240, 214, 150, 0.16);
+}
+
+/* Шестерня в логотипе + клеймо-строка под ним */
+.theme-steampunk .logo h1 i {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-steampunk .logo:hover h1 i { transform: rotate(120deg); }
+.theme-steampunk .logo h1 i::before { content: "\f013"; } /* fa-gear */
+
+.theme-steampunk .logo::after {
+  content: "EST. MMXXVI · B-31LES";
+  display: block;
+  text-align: center;
+  margin-top: 2px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em; /* компенсируем хвостовой tracking для ровного центра */
+  color: #8d7c5c;
+  white-space: nowrap;
+}
+
+/* Кейкап Ctrl K в поиске */
+.theme-steampunk #openSearchBtn .search-kbd {
+  background: linear-gradient(180deg, #3a2b14, #21180c) !important;
+  border: 1px solid rgba(201, 162, 74, 0.45) !important;
+  color: #d8b563 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(240, 214, 150, 0.18);
+}
+
+/* ---------- Медальоны-заголовки с шестернёй на заклёпке ---------- */
+.theme-steampunk :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .homework-header h2, .teachers-section h2) i {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  margin-right: 4px;
+  border-radius: 50%;
+  font-size: 1.12rem;
+  line-height: 1;
+  background: radial-gradient(circle at 32% 28%, #f8e7b4 0%, #d8b563 45%, #9a7528 100%);
+  border: 1px solid #6e541c;
+  color: #241804 !important;
+  -webkit-text-fill-color: #241804 !important;
+  text-shadow: 0 1px 0 rgba(255, 244, 210, 0.5);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 224, 0.85),
+    inset 0 -3px 5px rgba(84, 58, 14, 0.55),
+    0 6px 16px -8px rgba(201, 162, 74, 0.9);
+}
+
+.theme-steampunk :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .homework-header h2, .teachers-section h2) i::after {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 0.58rem;
+  color: #2a1c05;
+  background: radial-gradient(circle at 35% 30%, #f0d488, #b8892f);
+  border: 1px solid #6e541c;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Малые медальоны в h3 карточек и модалок */
+.theme-steampunk :is(.today-card h3, .timer-card h3, .modal-content h3) i {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  line-height: 1;
+  background: radial-gradient(circle at 32% 28%, #f0d488 0%, #c9a24a 50%, #8a6824 100%);
+  border: 1px solid #6e541c;
+  color: #241804 !important;
+  -webkit-text-fill-color: #241804 !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 224, 0.8),
+    inset 0 -2px 4px rgba(84, 58, 14, 0.5),
+    0 4px 12px -6px rgba(201, 162, 74, 0.9);
+}
+
+.theme-steampunk .modal-content h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Жетон «Сессия» */
+.theme-steampunk .hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e8cf94;
+  background: linear-gradient(180deg, rgba(201, 162, 74, 0.2), rgba(201, 162, 74, 0.06));
+  border: 1px solid rgba(201, 162, 74, 0.5);
+  box-shadow: inset 0 1px 0 rgba(240, 214, 150, 0.2), 0 8px 20px -12px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.theme-steampunk .hero-badge i { color: #e0b95e; }
+
+/* ---------- Кнопки: литая латунь и гравированные пластины ---------- */
+.theme-steampunk :is(.add-task-btn, .add-link-btn, .add-subject-btn, .add-global-btn, .reset-btn) {
+  background: var(--btn-primary);
+  color: #241804;
+  border: 1px solid #6e541c;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.6), 0 8px 22px -10px rgba(201, 162, 74, 0.8);
+}
+.theme-steampunk :is(.add-task-btn, .add-link-btn, .add-subject-btn, .add-global-btn, .reset-btn):hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+.theme-steampunk :is(.add-task-btn, .add-link-btn, .add-subject-btn, .add-global-btn, .reset-btn):active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 6px rgba(60, 40, 5, 0.55);
+}
+.theme-steampunk .add-task-btn:disabled {
+  background: rgba(201, 162, 74, 0.08);
+  color: var(--text-muted);
+  border-color: var(--border-color);
+  text-shadow: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.theme-steampunk :is(.timer-controls button, .collapse-btn, .ics-btn) {
+  border-radius: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 9px 16px;
+  background: rgba(10, 7, 3, 0.45);
+  border: 1px solid var(--input-border);
+  color: var(--text-secondary);
+}
+.theme-steampunk :is(.timer-controls button, .collapse-btn, .ics-btn):hover {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: #f0d488;
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+/* ---------- Чипы фокуса: латунный ободок иконки ---------- */
+.theme-steampunk .focus-chip i {
+  width: 23px;
+  height: 23px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  background: radial-gradient(circle at 35% 30%, rgba(230, 196, 119, 0.28), rgba(10, 7, 3, 0.6));
+  border: 1px solid rgba(201, 162, 74, 0.4);
+}
+
+/* Верхняя линейка экзаменационной карточки — латунь вместо неоново-жёлтой */
+.theme-steampunk .exam-card::before {
+  background: linear-gradient(90deg, #8a6824 0%, #e6c477 45%, #f6e2ac 55%, #c9a24a 100%);
+  box-shadow: 0 0 12px -2px rgba(201, 162, 74, 0.8);
+}
+
+/* ---------- Жетоны статусов на главной ---------- */
+.theme-steampunk .today-badge {
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.theme-steampunk .today-badge.now {
+  background: linear-gradient(180deg, #e6c477, #b8892f);
+  color: #241804;
+  border-color: #6e541c;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.6), 0 0 14px -2px rgba(201, 162, 74, 0.7);
+  animation: brassGlow 2.4s ease-in-out infinite;
+}
+.theme-steampunk .today-badge.next {
+  background: rgba(10, 7, 3, 0.5);
+  border-color: rgba(201, 162, 74, 0.45);
+  color: #e0b95e;
+}
+.theme-steampunk .today-badge.cancel {
+  background: rgba(120, 40, 20, 0.28);
+  border-color: rgba(192, 86, 47, 0.6);
+  color: #e89a78;
+}
+@keyframes brassGlow {
+  50% { box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.6), 0 0 22px 1px rgba(201, 162, 74, 0.9); }
+}
+
+.theme-steampunk .cancel-badge {
+  border-radius: 6px;
+  letter-spacing: 0.16em;
+  font-size: 0.6rem;
+  background: linear-gradient(180deg, #a8442a, #7c2f1b);
+  border: 1px solid #5e2112;
+  box-shadow: inset 0 1px 0 rgba(255, 190, 160, 0.35);
+}
+
+.theme-steampunk .hw-deadline-chip {
+  border-radius: 7px;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  background: rgba(10, 7, 3, 0.45);
+  border-color: rgba(201, 162, 74, 0.35);
+}
+.theme-steampunk .task-deadline { border-radius: 7px; letter-spacing: 0.05em; }
+
+.theme-steampunk .exam-card .exam-type {
+  border-radius: 6px;
+  border: 1px solid rgba(201, 162, 74, 0.3);
+  background: rgba(10, 7, 3, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+/* ---------- Карточка «Сегодня»: таблички времени и направляющие ---------- */
+.theme-steampunk .today-card {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle 3.2px at 14px 14px, #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at calc(100% - 14px) 14px, #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at 14px calc(100% - 14px), #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at calc(100% - 14px) calc(100% - 14px), #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px);
+  background-repeat: no-repeat;
+}
+.theme-steampunk .today-card::before {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: -30px;
+  top: -34px;
+  font-size: 11rem;
+  line-height: 1;
+  color: rgba(201, 162, 74, 0.06);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbSpin 55s linear infinite;
+}
+.theme-steampunk .today-card > * { position: relative; z-index: 1; }
+
+.theme-steampunk .today-pair {
+  border-radius: 10px;
+  box-shadow: inset 3px 0 0 rgba(201, 162, 74, 0.3);
+}
+.theme-steampunk .today-pair.now {
+  box-shadow: inset 3px 0 0 #e6c477, 0 0 18px -4px var(--accent-glow);
+}
+.theme-steampunk .today-pair.cancelled {
+  box-shadow: inset 3px 0 0 rgba(192, 86, 47, 0.55);
+}
+
+.theme-steampunk .today-time {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(230, 196, 119, 0.16), rgba(10, 7, 3, 0.5));
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  color: #e8cf94;
+  box-shadow: inset 0 1px 0 rgba(240, 214, 150, 0.14);
+}
+
+.theme-steampunk .today-deadline {
+  border-radius: 8px;
+  box-shadow: inset 2px 0 0 rgba(201, 162, 74, 0.35);
+}
+.theme-steampunk .today-empty {
+  border: 1px dashed rgba(201, 162, 74, 0.35);
+  border-radius: 10px;
+  text-align: center;
+  background: rgba(10, 7, 3, 0.25);
+}
+.theme-steampunk .today-card h3 .today-date {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ---------- Таймеры: латунный щиток-манометр ---------- */
+.theme-steampunk .timer-card { position: relative; }
+.theme-steampunk .timer-card::before {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: -34px;
+  bottom: -46px;
+  font-size: 11rem;
+  line-height: 1;
+  color: rgba(201, 162, 74, 0.06);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbSpin 80s linear infinite;
+}
+.theme-steampunk .timer-card > * { position: relative; z-index: 1; }
+
+.theme-steampunk .timer-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b39a63;
+}
+
+.theme-steampunk .timer-display {
+  display: inline-block;
+  width: 100%;
+  max-width: 340px;
+  padding: 16px 22px 13px;
+  border-radius: 14px;
+  background-image:
+    radial-gradient(circle 2.2px at 9px 9px, #f0dca8 0 0.9px, #6e541c 1.6px, transparent 2.4px),
+    radial-gradient(circle 2.2px at calc(100% - 9px) 9px, #f0dca8 0 0.9px, #6e541c 1.6px, transparent 2.4px),
+    radial-gradient(circle 2.2px at 9px calc(100% - 9px), #f0dca8 0 0.9px, #6e541c 1.6px, transparent 2.4px),
+    radial-gradient(circle 2.2px at calc(100% - 9px) calc(100% - 9px), #f0dca8 0 0.9px, #6e541c 1.6px, transparent 2.4px),
+    linear-gradient(180deg, #0c0803 0%, #1d1408 60%, #160e05 100%);
+  background-repeat: no-repeat;
+  border: 1px solid rgba(201, 162, 74, 0.5);
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 4px rgba(201, 162, 74, 0.07),
+    0 1px 0 rgba(240, 214, 150, 0.16);
+}
+
+.theme-steampunk .timer-card.is-urgent .timer-display {
+  color: #ff9a6b;
+  border-color: rgba(192, 86, 47, 0.75);
+  text-shadow: 0 0 22px rgba(224, 101, 60, 0.55);
+}
+
+.theme-steampunk .timer-sub { font-style: italic; }
+
+/* ---------- Сайдбар: заклёпки, гравированная линия, плашка ---------- */
+.theme-steampunk .sidebar {
+  background-image:
+    radial-gradient(circle 3.2px at 12px 12px, #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at calc(100% - 12px) 12px, #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at 12px calc(100% - 12px), #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3.2px at calc(100% - 12px) calc(100% - 12px), #f0dca8 0 1.1px, #6e541c 1.7px, transparent 2.6px);
+  background-repeat: no-repeat;
+}
+.theme-steampunk .sidebar h3 {
+  border-bottom: 0;
+  padding-bottom: 10px;
+}
+.theme-steampunk .sidebar h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 4px;
+  background: linear-gradient(90deg, rgba(201, 162, 74, 0.55), transparent);
+}
+.theme-steampunk .sidebar h3 i {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  background: radial-gradient(circle at 32% 28%, #f0d488 0%, #c9a24a 55%, #8a6824 100%);
+  border: 1px solid #6e541c;
+  color: #241804 !important;
+  -webkit-text-fill-color: #241804 !important;
+  box-shadow: inset 0 1px 1px rgba(255, 248, 224, 0.75), 0 3px 10px -5px rgba(201, 162, 74, 0.9);
+}
+.theme-steampunk .sidebar-note {
+  border-left: 3px solid #a37e2e;
+  border-radius: 10px;
+  background: linear-gradient(165deg, rgba(201, 162, 74, 0.1), rgba(10, 7, 3, 0.35));
+}
+.theme-steampunk #settingsContainer { border-top: 1px solid rgba(201, 162, 74, 0.28); }
+
+/* ---------- Футер: латунная печать и линейка ---------- */
+.theme-steampunk .site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+}
+.theme-steampunk .site-footer::before {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  color: #241804;
+  border-radius: 50%;
+  border: 1px solid #6e541c;
+  background: radial-gradient(circle at 34% 28%, #f6e2ac 0%, #c9a24a 52%, #8a6824 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 224, 0.85),
+    inset 0 -3px 6px rgba(84, 58, 14, 0.55),
+    0 6px 18px -8px rgba(201, 162, 74, 0.9);
+}
+.theme-steampunk .site-footer::after {
+  content: "";
+  width: min(300px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 74, 0.6), transparent);
+}
+.theme-steampunk .site-footer p { margin: 0; }
+
+/* ---------- Модалки: латунный крест-закрытие, микролейблы ---------- */
+.theme-steampunk .close-modal {
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  background: radial-gradient(circle at 35% 30%, rgba(230, 196, 119, 0.22), rgba(10, 7, 3, 0.5));
+  color: #e0b95e;
+  margin: -4px -6px 8px 14px;
+  transition: transform 0.35s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.theme-steampunk .close-modal:hover {
+  color: #241804;
+  background: var(--btn-primary);
+  border-color: #6e541c;
+  transform: rotate(90deg);
+  box-shadow: 0 4px 14px -4px var(--accent-glow);
+}
+
+.theme-steampunk .modal-content label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #b39a63;
+}
+
+/* Кнопка-триггер даты в модалке */
+.theme-steampunk .date-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.theme-steampunk .date-picker-trigger:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.15);
+}
+.theme-steampunk .date-picker-trigger i { color: var(--accent); }
+
+/* Латунная стрелка у всех выпадающих списков */
+.theme-steampunk select,
+.theme-steampunk #scheduleEditDay,
+.theme-steampunk #scheduleEditPair {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8b563' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 13px center !important;
+  background-size: 14px !important;
+}
+
+/* ---------- Поиск: латунная панель результатов ---------- */
+.theme-steampunk .search-modal-content {
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(201, 162, 74, 0.1);
+  background-image:
+    radial-gradient(circle 3px at 15px 15px, #f0dca8 0 1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3px at calc(100% - 15px) 15px, #f0dca8 0 1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3px at 15px calc(100% - 15px), #f0dca8 0 1px, #6e541c 1.7px, transparent 2.6px),
+    radial-gradient(circle 3px at calc(100% - 15px) calc(100% - 15px), #f0dca8 0 1px, #6e541c 1.7px, transparent 2.6px);
+  background-repeat: no-repeat;
+}
+.theme-steampunk .search-input-wrap {
+  background: rgba(10, 7, 3, 0.5);
+  border-bottom-color: rgba(201, 162, 74, 0.28);
+}
+.theme-steampunk .search-result-item { border-bottom-color: rgba(201, 162, 74, 0.14); }
+.theme-steampunk .search-res-icon {
+  border-radius: 9px;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+}
+.theme-steampunk .search-res-type { letter-spacing: 0.14em; font-weight: 800; }
+.theme-steampunk .search-close {
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+}
+
+/* Поисковой поле в шапке ресурсов — пластина вместо пилюли */
+.theme-steampunk .search-box { border-radius: 10px; }
+
+/* ---------- Таблица расписания: гравировка ---------- */
+.theme-steampunk .schedule-table th {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 -2px 0 rgba(201, 162, 74, 0.45);
+}
+.theme-steampunk .schedule-table td:first-child {
+  box-shadow: inset -1px 0 0 rgba(201, 162, 74, 0.16);
+}
+.theme-steampunk .break-row td {
+  letter-spacing: 0.24em;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: #b39a63;
+  border-top: 1px solid rgba(201, 162, 74, 0.3);
+  border-bottom: 1px solid rgba(201, 162, 74, 0.3);
+  background: rgba(201, 162, 74, 0.06);
+}
+
+/* Вкладки дней — утопленная кожаная колодка */
+.theme-steampunk .day-tabs {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(201, 162, 74, 0.12);
+}
+
+/* ---------- Прогресс-бар загрузки ---------- */
+.theme-steampunk .top-progress { height: 4px; }
+.theme-steampunk .top-progress-fill {
+  background: linear-gradient(90deg, #8a6824, #e6c477, #f6e2ac, #c9a24a, #8a6824);
+}
+
+/* ---------- Карточки преподавателей: двойное кольцо фото, титул ---------- */
+.theme-steampunk .teacher-card {
+  outline: 1px solid rgba(201, 162, 74, 0.2);
+  outline-offset: -7px;
+}
+.theme-steampunk .teacher-card .card-photo img {
+  border-color: #c9a24a;
+  box-shadow:
+    0 0 0 2px #1c140a,
+    0 0 0 4px rgba(201, 162, 74, 0.6),
+    0 12px 26px -12px rgba(0, 0, 0, 0.9);
+}
+.theme-steampunk .teacher-card .teacher-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #f0d488;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.theme-steampunk .teacher-card .teacher-position {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  color: #b39a63;
+}
+
+/* Иконки ресурсов — латунная окантовка с подсветкой */
+.theme-steampunk .resource-card .card-icon {
+  box-shadow: inset 0 1px 0 rgba(240, 214, 150, 0.25), 0 6px 16px -8px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Богатый текст: шестерёнки в списках, латунные цитаты ---------- */
+.theme-steampunk .rich-display ul {
+  list-style: none;
+  padding-left: 4px;
+}
+.theme-steampunk .rich-display ul li {
+  position: relative;
+  padding-left: 20px;
+}
+.theme-steampunk .rich-display ul li::before {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  font-size: 0.62rem;
+  color: #c9a24a;
+}
+.theme-steampunk .rich-display blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  border-left: 3px solid #c9a24a;
+  background: linear-gradient(90deg, rgba(201, 162, 74, 0.12), transparent);
+  border-radius: 0 10px 10px 0;
+}
+
+/* ---------- Мелкие формы: пилюли → пластины ---------- */
+.theme-steampunk .theme-option { border-radius: 10px; }
+.theme-steampunk .subject-item { border-radius: 9px; }
+.theme-steampunk .dp-month-label {
+  font-family: var(--font-display);
+  color: #e8cf94;
+}
+.theme-steampunk .dp-btn-primary { font-weight: 800; letter-spacing: 0.08em; }
+
+/* ---------- Буквица в приветственном абзаце ---------- */
+.theme-steampunk .welcome-strip .strip-text p::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.1em;
+  line-height: 0.82;
+  padding: 5px 10px 0 0;
+  color: #e6c477;
+  text-shadow: 0 2px 12px rgba(201, 162, 74, 0.4);
+}
+
+/* ---------- ИИ-блок: водяной знак шестерни ---------- */
+.theme-steampunk .ai-tools {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.theme-steampunk .ai-tools::before {
+  content: "\f013";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: -26px;
+  top: -30px;
+  font-size: 8.5rem;
+  line-height: 1;
+  color: rgba(201, 162, 74, 0.06);
+  pointer-events: none;
+  z-index: -1;
+  animation: orbSpin 70s linear infinite;
+}
+
+/* ---------- Пар над шестернёй орба ---------- */
+.theme-steampunk .strip-orb::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 58%;
+  width: 74px;
+  height: 74px;
+  pointer-events: none;
+  background:
+    radial-gradient(18px 14px at 28% 72%, rgba(236, 222, 184, 0.5), transparent 70%),
+    radial-gradient(24px 18px at 62% 52%, rgba(236, 222, 184, 0.38), transparent 70%),
+    radial-gradient(16px 12px at 52% 82%, rgba(236, 222, 184, 0.42), transparent 70%);
+  filter: blur(3px);
+  animation: orbSteam 4.6s ease-out infinite;
+}
+@keyframes orbSteam {
+  0%   { transform: translate(0, 8px) scale(0.7); opacity: 0; }
+  25%  { opacity: 0.85; }
+  100% { transform: translate(12px, -20px) scale(1.22); opacity: 0; }
+}
+
+/* ---------- Мобильная доводка ---------- */
+@media (max-width: 850px) {
+  /* На узком экране ряд заклёпок шапки убираем — он спорит с логотипом */
+  .theme-steampunk .site-header {
+    background-image: linear-gradient(180deg, rgba(40, 29, 15, 0.96), rgba(24, 17, 9, 0.96));
+  }
+
+  .theme-steampunk .logo::after {
+    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+  }
+
+  .theme-steampunk :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .homework-header h2, .teachers-section h2) i {
+    width: 36px;
+    height: 36px;
+    font-size: 0.98rem;
+  }
+  .theme-steampunk :is(.schedule-header h2, .exams-hero h2, .hero-resources h2, .section-header h2, .homework-header h2, .teachers-section h2) i::after {
+    width: 15px;
+    height: 15px;
+    font-size: 0.52rem;
+  }
+
+  .theme-steampunk .timer-display {
+    max-width: none;
+    padding: 12px 12px 10px;
+    font-size: 1.55rem;
+  }
+
+  .theme-steampunk .today-time {
+    min-width: 78px;
+    padding: 4px 6px;
+    font-size: 0.72rem;
+  }
+
+  .theme-steampunk .today-card::before,
+  .theme-steampunk .timer-card::before { font-size: 8rem; }
+
+  /* Строчка-строчка на кожаной нижней панели */
+  .theme-steampunk .nav-links::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, rgba(246, 226, 172, 0.65) 0 6px, transparent 6px 12px);
+    pointer-events: none;
+  }
+
+  /* Активный раздел — сплошная латунная плашка */
+  .theme-steampunk .nav-links a.active {
+    background: linear-gradient(180deg, #e6c477, #b8892f);
+    color: #241804;
+    box-shadow: inset 0 1px 0 rgba(255, 244, 210, 0.6), 0 4px 14px -6px rgba(201, 162, 74, 0.85);
+  }
+  .theme-steampunk .nav-links a.active i { color: #241804; }
+}
+
+/* ---------- Уважение к reduced motion для всех новых анимаций ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .theme-steampunk *,
+  .theme-steampunk *::before,
+  .theme-steampunk *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .theme-steampunk .strip-orb::after,
+  .theme-steampunk .today-card::before,
+  .theme-steampunk .timer-card::before,
+  .theme-steampunk .ai-tools::before {
     animation: none !important;
   }
 }
